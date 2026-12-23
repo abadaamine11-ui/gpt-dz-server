@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOT DZ - إشارات</title>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{background:#0f172a;color:white;text-align:center;margin:0;padding:20px}
+.card{background:#1e293b;border-radius:20px;padding:20px;margin:15px auto;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h1{color:#22c55e;margin:5px}
+select{width:100%;padding:12px;border-radius:10px;font-size:18px;margin:10px 0}
+#signal{font-size:55px;font-weight:bold;margin:15px}
+.up{color:#22c55e}.down{color:#ef4444}
+#price{font-size:28px}
+.badge{background:#334155;padding:8px 15px;border-radius:20px;display:inline-block;margin:5px}
+#status{color:#facc15}
+#history{text-align:right}
+.log{background:#0f172a;padding:10px;border-radius:10px;margin:5px 0;border-right:4px solid #22c55e}
+</style>
+</head>
+<body>
+<h1>🤖 BOT DZ</h1>
+<div id="status">⏳ جاري الاتصال بالسيرفر...</div>
+
+<div class="card">
+<select id="pair" onchange="changePair()">
+<option>EUR/USD OTC</option>
+<option>GBP/USD OTC</option>
+<option>USD/JPY OTC</option>
+<option>EUR/JPY OTC</option>
+<option>BTC/USD OTC</option>
+</select>
+<div id="signal">بانتظار...</div>
+<div id="price">--</div>
+<div><span class="badge" id="rsi">RSI: --</span> <span class="badge" id="strength">--</span></div>
+<div id="time">--</div>
+</div>
+
+<div class="card">
+<h3>📜 آخر الإشارات</h3>
+<div id="history">ماكاش إشارات بعد...</div>
+</div>
+
+<script>
+const socket = io("https://gpt-dz-server.onrender.com");
+socket.on("connect", ()=>{ document.getElementById("status").innerHTML="🟢 متصل بالسيرفر - Live"; document.getElementById("status").style.color="#22c55e"; });
+socket.on("disconnect", ()=>{ document.getElementById("status").innerHTML="🔴 انقطع الاتصال"; });
+socket.on("new_signal", (d)=>{
+  const el=document.getElementById("signal");
+  el.innerText = d.signal==="UP" ? "⬆️ UP - صعود" : "⬇️ DOWN - هبوط";
+  el.className = d.signal==="UP" ? "up" : "down";
+  document.getElementById("price").innerText = "السعر: "+d.price;
+  document.getElementById("rsi").innerText = "RSI: "+d.rsi;
+  document.getElementById("strength").innerText = d.strength;
+  document.getElementById("time").innerText = "الوقت: "+d.time+" | الزوج: "+d.pair;
+  const h=document.getElementById("history");
+  if(h.innerText.includes("ماكاش")) h.innerHTML="";
+  h.innerHTML = `<div class="log"><b>${d.pair} - ${d.signal}</b> | ${d.strength} | RSI ${d.rsi} | ${d.time}</div>` + h.innerHTML;
+  if(navigator.vibrate) navigator.vibrate(200);
+});
+function changePair(){
+  const p=document.getElementById("pair").value;
+  socket.emit("change_pair",{pair:p});
+}
+</script>
+</body>
+</html>
