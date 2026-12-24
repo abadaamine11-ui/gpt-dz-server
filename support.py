@@ -6,7 +6,6 @@ from telegram.ext import Application, MessageHandler, CommandHandler, filters, C
 ADMIN_ID = 6303269208
 TOKEN = os.environ.get("SUPPORT_TOKEN")
 
-# سيرفر وهمي باش Render ما يطيحش
 app_flask = Flask(__name__)
 @app_flask.route('/')
 def home():
@@ -17,22 +16,13 @@ def run_flask():
     app_flask.run(host="0.0.0.0", port=port)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(
-        "مرحبا بيك في دعم BOT TRIDE PRO HK² 🔥\n\n"
-        "ابعث رسالتك هنا، والمدير راح يجاوبك في أقرب وقت.\n"
-        "رسالتك مشفرة وخاصة 🔒\n\n"
-        "💰 للاشتراك: اكتب 'اشتراك' + المدة\n"
-        "مثلا: اشتراك 30 يوم"
-    )
+    await update.message.reply_text("مرحبا بيك في دعم BOT TRIDE PRO HK² 🔥\n\nابعث رسالتك هنا، والمدير راح يجاوبك في أقرب وقت.\nرسالتك مشفرة وخاصة 🔒\n\n💰 للاشتراك: اكتب 'اشتراك' + المدة")
 
 async def forward_to_admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.message.from_user
     text = update.message.text or ""
     if user.id != ADMIN_ID:
-        await context.bot.send_message(
-            chat_id=ADMIN_ID,
-            text=f"📩 رسالة جديدة من زبون:\n\n👤 الاسم: {user.first_name}\n🆔 ID: {user.id}\n💬 الرسالة: {text}\n\nباش تجاوبو، انسخ:\n/reply {user.id} جوابك هنا"
-        )
+        await context.bot.send_message(chat_id=ADMIN_ID, text=f"📩 رسالة جديدة من زبون:\n\n👤 الاسم: {user.first_name}\n🆔 ID: {user.id}\n💬 الرسالة: {text}\n\nباش تجاوبو، انسخ:\n/reply {user.id} جوابك هنا")
         await update.message.reply_text("✅ وصلت رسالتك للمدير، راح يجاوبك قريبا 🔒")
 
 async def reply_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
