@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOT TRIDE PRO HK² - 2027</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#070b14;color:#fff;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.logo{font-weight:900;font-size:22px;color:#00e5a0;text-shadow:0 0 15px #00e5a0}
+.logo span{color:#fff;font-size:11px;display:block;letter-spacing:2px}
+.badge{background:#1a2233;padding:6px 10px;border-radius:20px;font-size:12px;border:1px solid #2a3550}
+.level{background:linear-gradient(90deg,#1a1200,#2a1e00);border:1px solid #ffb300;border-radius:16px;padding:12px;margin:0 12px;display:flex;justify-content:space-between;align-items:center}
+.level b{color:#ffb300}.level small{color:#aaa;font-size:11px}
+.btn-upgrade{background:#ffb300;color:#000;border:0;padding:8px 14px;border-radius:20px;font-weight:900}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:#151d2e;border:1px solid #2a3550;padding:8px 14px;border-radius:20px;white-space:nowrap;font-size:13px;cursor:pointer}
+.tab.active{background:#00e5a0;color:#000;font-weight:900}
+.card{margin:0 12px;background:#101828;border:1px solid #2a3550;border-radius:16px;padding:14px}
+.pair-row{display:flex;justify-content:space-between;align-items:center}
+.pair-name{font-size:22px;font-weight:900}
+.pair-sub{font-size:12px;color:#aaa}
+select{background:#0a0f1c;color:#fff;border:1px solid #2a3550;padding:10px;border-radius:10px;width:100%;font-size:15px;margin-top:10px}
+.exp{margin:14px 12px 0}.exp label{font-size:13px;color:#aaa}
+.exp-row{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.exp-btn{background:#151d2e;border:1px solid #2a3550;color:#fff;padding:10px 14px;border-radius:12px;min-width:52px;font-weight:800;cursor:pointer}
+.exp-btn.active{background:#00e5a0;color:#000}
+.signal-box{margin:12px;background:radial-gradient(circle at 30% 20%,#3a0a0a,#0a0505);border:1px solid #ff2d2d;border-radius:20px;padding:20px;text-align:center;position:relative;overflow:hidden}
+.signal-box.up{background:radial-gradient(circle at 30% 20%,#0a3a1a,#050a05);border-color:#00e5a0}
+.signal-big{font-size:58px;font-weight:900;letter-spacing:2px}
+.signal-big.up{color:#00ff88;text-shadow:0 0 25px #00ff88}
+.signal-big.down{color:#ff2d2d;text-shadow:0 0 25px #ff2d2d}
+.count{font-size:13px;margin-top:6px;color:#ddd}
+.strength{display:flex;justify-content:space-between;margin:12px;font-size:13px}
+.bar{height:8px;background:#222;border-radius:10px;margin:0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00e5a0,#00bfff);width:75%}
+.open-btn{margin:12px;background:#00e5a0;color:#000;border:0;width:calc(100% - 24px);padding:15px;border-radius:14px;font-size:17px;font-weight:900;cursor:pointer}
+.refresh{margin:0 12px;background:#00d0c0;color:#000;border:0;width:calc(100% - 24px);padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 12px}
+.mini{background:#101828;border:1px solid #2a3550;border-radius:14px;padding:12px}
+.mini b{font-size:13px}.mini div{margin-top:6px;font-weight:900}
+.mini.up div{color:#00ff88}.mini.down div{color:#ff2d2d}
+.mini small{color:#888;font-size:11px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0f1c;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0}
+.nav div{text-align:center;font-size:12px;color:#888}.nav div.active{color:#00e5a0}
+#login{position:fixed;inset:0;background:#070b14;z-index:99;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center}
+#login input{padding:15px;border-radius:12px;border:1px solid #333;background:#111827;color:#fff;font-size:16px;text-align:center;margin:16px 0}
+#login button{background:#00e5a0;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:17px}
+#admin{margin:12px;background:#1a1200;border:1px solid #ffb300;border-radius:14px;padding:12px;display:none}
+#admin input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #444;background:#000;color:#fff}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div style="font-size:32px;font-weight:900;color:#00e5a0">BOT TRIDE PRO <span style="color:#fff">HK²</span></div>
+  <div style="color:#aaa;margin-top:6px">إصدار 2027 • PRO • جميع أزواج Pocket Option</div>
+  <input id="codeInput" placeholder="أدخل كود الدخول الخاص بك">
+  <button onclick="doLogin()">دخول 🔓</button>
+  <p id="loginErr" style="color:#ff2d2d;margin-top:10px"></p>
+  <small style="color:#666">للحصول على كود، تواصل مع المدير HK²</small>
+</div>
+
+<div class="top"><div class="logo">BOT TRIDE PRO HK²<span>2027 • GPT-6 Astra</span></div><div class="badge">● Live • <span id="liveDot">متصل</span></div></div>
+
+<div class="level"><div><b>Level "GPT-6 Astra"</b><br><small>8 checks • breakdown • market filter</small></div><button class="btn-upgrade">Upgrade</button></div>
+
+<div class="tabs" id="favTabs">
+  <div class="tab active" onclick="setPair('EUR/USD OTC')">★ EUR/USD OTC</div>
+  <div class="tab" onclick="setPair('GBP/USD OTC')">★ GBP/USD OTC</div>
+  <div class="tab" onclick="setPair('BTC/USD OTC')">★ BTC/USD OTC</div>
+</div>
+
+<div class="card">
+  <div class="pair-row"><div><div class="pair-name" id="pairTitle">EUR/USD OTC</div><div class="pair-sub">اختر الزوج • Choose currency pair</div></div><div style="font-size:28px">⭐</div></div>
+  <select id="pairSelect" onchange="setPair(this.value)"></select>
+</div>
+
+<div class="exp"><label>Expiration time • مدة الصفقة</label><div class="exp-row" id="expRow"></div></div>
+
+<div class="signal-box" id="sigBox">
+  <div style="font-size:13px;color:#aaa">إشارة حية • <span id="sigTime">--:--:--</span></div>
+  <div class="signal-big down" id="sigBig">SELL</div>
+  <div class="count" id="sigCount">ادخل خلال 00:10 • 5 sec • السعر: <span id="price">--</span></div>
+</div>
+
+<div class="strength"><span>Signal strength • قوة الإشارة</span><b id="strengthTxt" style="color:#ff2d2d">strong</b></div>
+<div class="bar"><i id="strengthBar"></i></div>
+
+<button class="open-btn" id="openBtn" onclick="openPocket()">افتح SELL لـ 5 sec على PocketOption</button>
+<button class="refresh" onclick="analyzeNow()">⚡ حلل الآن - Refresh signal</button>
+
+<div style="display:flex;justify-content:space-between;margin:16px 12px 0"><b>Readings • real quotes</b><b id="readCount">8 of 8</b></div>
+<div class="grid" id="indGrid"></div>
+
+<div id="admin">
+  <b style="color:#ffb300">👑 لوحة المدير - HK²</b>
+  <input id="newCode" placeholder="كود جديد مثلا HK2-USER-5">
+  <input id="newExp" type="date" value="2026-12-31">
+  <button onclick="addUser()" style="background:#ffb300;width:100%;padding:10px;border-radius:10px;font-weight:900;border:0">+ إضافة مستخدم</button>
+  <div id="usersList" style="margin-top:10px;font-size:12px"></div>
+</div>
+
+<div style="height:80px"></div>
+<div class="nav"><div>📅<br>Today</div><div class="active">📊<br>Signals</div><div>👤<br>Profile</div></div>
+
+<script>
+const API = "https://gpt-dz-server.onrender.com";
+const PAIRS = ["EUR/USD OTC","GBP/USD OTC","USD/JPY OTC","AUD/USD OTC","USD/CAD OTC","NZD/USD OTC","USD/CHF OTC","EUR/GBP OTC","EUR/JPY OTC","GBP/JPY OTC","AUD/JPY OTC","EUR/CHF OTC","CAD/CHF OTC","EUR/AUD OTC","GBP/AUD OTC","EUR/CAD OTC","AUD/CAD OTC","NZD/JPY OTC","CHF/JPY OTC","EUR/NZD OTC","GBP/NZD OTC","USD/MXN OTC","USD/BRL OTC","USD/TRY OTC","BTC/USD OTC","ETH/USD OTC","LTC/USD OTC","XRP/USD OTC","SOL/USD OTC","GOLD OTC","SILVER OTC","OIL OTC"];
+const DURATIONS = ["S3","S5","S15","S30","M1","M3","M5","M15","M30","H1","H4"];
+let curPair="EUR/USD OTC", curDur="S5", myCode="", myRole="";
+
+const sel=document.getElementById("pairSelect");
+PAIRS.forEach(p=>{let o=document.createElement("option");o.value=p;o.textContent=p;sel.appendChild(o)});
+const expRow=document.getElementById("expRow");
+DURATIONS.forEach(d=>{let b=document.createElement("button");b.className="exp-btn"+(d==="S5"?" active":"");b.textContent=d;b.onclick=()=>{curDur=d;document.querySelectorAll(".exp-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("openBtn").textContent=`افتح ${document.getElementById("sigBig").textContent} لـ ${curDur} على PocketOption`;};expRow.appendChild(b)});
+
+function setPair(p){curPair=p;document.getElementById("pairTitle").textContent=p;sel.value=p;analyzeNow();}
+
+async function doLogin(){
+  let code=document.getElementById("codeInput").value.trim();
+  if(!code) return;
+  let r=await fetch(API+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})}).then(r=>r.json()).catch(()=>({ok:false}));
+  if(r.ok){myCode=code;myRole=r.role;document.getElementById("login").style.display="none";if(r.role==="admin"){document.getElementById("admin").style.display="block";loadUsers();} analyzeNow();}
+  else document.getElementById("loginErr").textContent=r.error||"كود خاطئ";
+}
+
+async function analyzeNow(){
+  let cleanPair=curPair.replace(" OTC","");
+  document.getElementById("sigBig").textContent="...";
+  try{
+    let r=await fetch(API+"/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pair:cleanPair,duration:curDur})}).then(r=>r.json());
+    let isUp=r.signal==="UP";
+    let box=document.getElementById("sigBox"); box.className="signal-box"+(isUp?" up":"");
+    let big=document.getElementById("sigBig"); big.textContent=isUp?"BUY":"SELL"; big.className="signal-big"+(isUp?" up":" down");
+    document.getElementById("price").textContent=r.price;
+    document.getElementById("sigTime").textContent=r.time;
+    document.getElementById("sigCount").innerHTML=`ادخل خلال 00:10 • ${curDur} • السعر: <b>${r.price}</b> • RSI ${r.rsi}`;
+    document.getElementById("strengthTxt").textContent=r.confidence>=80?"قوية جدا":r.confidence>=65?"قوية":"متوسطة";
+    document.getElementById("strengthBar").style.width=r.confidence+"%";
+    document.getElementById("openBtn").textContent=`افتح ${isUp?"BUY":"SELL"} لـ ${curDur} على PocketOption`;
+    let grid=document.getElementById("indGrid"); grid.innerHTML="";
+    r.indicators.forEach(ind=>{
+      let d=document.createElement("div"); d.className="mini "+(ind.signal==="UP"?"up":"down");
+      d.innerHTML=`<b>${ind.name}</b><div>${ind.signal==="UP"?"UP ▲":"DOWN ▼"} • ${ind.value}</div><small>القوة ${ind.strength}% • ${ind.signal==="UP"?"صعود":"هبوط"}</small>`;
+      grid.appendChild(d);
+    });
+  }catch(e){document.getElementById("sigBig").textContent="خطأ";}
+}
+function openPocket(){window.open("https://pocketoption.com","_blank");}
+async function loadUsers(){
+  let r=await fetch(API+"/api/admin/users?admin="+myCode).then(r=>r.json());
+  let html=""; for(let k in r.users){html+=`• ${k} → ينتهي ${r.users[k]} <button onclick="delUser('${k}')">حذف</button><br>`}
+  document.getElementById("usersList").innerHTML=html;
+}
+async function addUser(){
+  let code=document.getElementById("newCode").value, exp=document.getElementById("newExp").value;
+  await fetch(API+"/api/admin/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({admin:myCode,code,expire:exp})});
+  loadUsers();
+}
+async function delUser(code){
+  await fetch(API+"/api/admin/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({admin:myCode,code})});
+  loadUsers();
+}
+</script>
+</body>
+</html>
