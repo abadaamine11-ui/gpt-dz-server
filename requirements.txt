@@ -1,0 +1,6 @@
+Flask
+flask-cors
+requests
+flask-socketio
+python-socketio
+python-telegram-bot==20.7
