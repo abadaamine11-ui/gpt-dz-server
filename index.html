@@ -155,6 +155,24 @@ function doLogin(){
   });
 }
 function analyzeNow(){
+    var now = new Date();
+  var day = now.getUTCDay();
+  var hour = now.getUTCHours();
+  var isOTC = curPair.indexOf("OTC") !== -1;
+  var closed = false;
+  if(!isOTC){
+    if(day === 6) closed = true;
+    if(day === 0) closed = true;
+    if(day === 5 && hour >= 22) closed = true;
+    if(day === 0 && hour < 22) closed = true;
+  }
+  if(closed){
+    document.getElementById("sigBig").innerText = "⛔";
+    document.getElementById("sigCount").innerText = "السوق مغلق الآن - انتقل إلى زوج OTC";
+    document.getElementById("strengthTxt").innerText = "0%";
+    alert("السوق مغلق الآن ⛔ " + curPair + " مغلوق، روح لـ OTC");
+    return;
+  }
   if(loading) return;
   loading = true;
   var btn = document.getElementById("refreshBtn");
