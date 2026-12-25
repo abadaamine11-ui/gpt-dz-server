@@ -115,7 +115,8 @@ function setDur(k,s){ curDur = k; curSec = s; renderExp(); }
 function openPocket(){ window.open("https://pocketoption.com","_blank"); }
 function logout(){ localStorage.removeItem("HK2_CODE"); location.reload(); }
 function addUser(){ var c = document.getElementById("newCode").value.trim(); var e = document.getElementById("newExp").value; if(!c){ alert("اكتب كود"); return; } fetch(API + "/api/admin/add", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({code:c, expire:e, admin:myCode})}).then(function(r){ return r.json(); }).then(function(d){ alert(d.ok ? "تم" : "خطأ"); loadUsers(); }).catch(function(){ alert("لا يوجد اتصال"); }); }
-function loadUsers(){ fetch(API + "/api/admin/users?admin=" + encodeURIComponent(myCode)).then(function(r){ return r.json(); }).then(function(d){ var html = ""; var users = d.users || {}; for(var k in users){ html += "<div>" + k + " - " + users[k] + "</div>"; } document.getElementById("usersList").innerHTML = html; }).catch(function(){}); }
+function deleteUser(codeToDel){ if(!confirm("تحذف " + codeToDel + " ؟")) return; fetch(API + "/api/admin/delete", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({code: codeToDel, admin: myCode})}).then(function(r){ return r.json(); }).then(function(d){ alert(d.ok ? "تم الحذف ✅" : "خطأ - السيرفر ما فيهش حذف، زيد كود الحذف في السيرفر"); loadUsers(); }).catch(function(){ alert("لا يوجد اتصال"); }); }
+function loadUsers(){ fetch(API + "/api/admin/users?admin=" + encodeURIComponent(myCode)).then(function(r){ return r.json(); }).then(function(d){ var html = ""; var users = d.users || {}; for(var k in users){ html += "<div style='display:flex;justify-content:space-between;align-items:center;margin:6px 0;background:#000;padding:8px;border-radius:8px'><span>" + k + " - " + users[k] + "</span><button onclick=\"deleteUser('" + k + "')\" style='background:#ff2d2d;color:#fff;border:0;padding:5px 10px;border-radius:8px;font-weight:900'>حذف 🗑️</button></div>"; } document.getElementById("usersList").innerHTML = html; }).catch(function(){}); }
 function loadPairs(){ renderCats(); renderExp(); renderPairs(); updateScore(); }
 function getUTCClock(){ var n = new Date(); return pad2(n.getUTCHours()) + ":" + pad2(n.getUTCMinutes()) + ":" + pad2(n.getUTCSeconds()) + " UTC"; }
 setInterval(function(){ var el = document.getElementById("sigTime"); if(el) el.innerText = getUTCClock(); }, 1000);
@@ -155,7 +156,7 @@ function doLogin(){
   });
 }
 function analyzeNow(){
-    var now = new Date();
+  var now = new Date();
   var day = now.getUTCDay();
   var hour = now.getUTCHours();
   var isOTC = curPair.indexOf("OTC") !== -1;
@@ -194,7 +195,7 @@ function analyzeNow(){
     var grid = document.getElementById("indGrid");
     var inds = d.indicators || [];
     var ghtml = "";
-    for(var i = 0; i < inds.length; i++){ var x = inds[i]; ghtml += '<div class="mini"><span>' + x.name + '</span><div>' + x.value + ' • ' + x.signal + '</div></div>'; }
+    for(var i = 0; i < inds.length; i++){ var x = inds[i]; var col = (x.signal === "UP" || x.signal === "BUY") ? "#00ff88" : "#ff2d2d"; ghtml += '<div class="mini"><span>' + x.name + '</span><div style="color:' + col + '">' + x.value + ' • ' + x.signal + '</div></div>'; }
     grid.innerHTML = ghtml;
     if(timer) clearInterval(timer);
     var nowUTC = new Date();
