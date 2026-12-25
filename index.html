@@ -78,7 +78,7 @@ input[type="text"],input[type="datetime-local"]{background:#0a0f1c;color:#fff;bo
 <div class="exp"><label>مدة الصفقة • Expiration</label><div class="exp-row" id="expRow"></div></div>
 <div class="signal-box" id="sigBox">
 <div class="score-box"><button class="score-btn win" onclick="markWin()">✅</button><div class="score-val"><b id="winCount">0</b> : <i id="loseCount">0</i></div><button class="score-btn lose" onclick="markLoss()">❌</button><button class="reset-btn" onclick="resetScore()">تصفير 0:0 ↺</button></div>
-<div style="font-size:13px;color:#aaa">إشارة حية • <span id="sigTime">--:--:--</span></div><div class="signal-big down" id="sigBig">SELL</div><div class="count" id="sigCount">اضغط حلل الآن</div><div style="font-size:13px;color:#ddd;margin-top:6px">السعر: <b id="price">--</b> • RSI <span id="rsiTxt">--</span></div></div>
+<div style="font-size:13px;color:#aaa">إشارة حية • <span id="sigTime">--:--:-- UTC</span></div><div class="signal-big down" id="sigBig">SELL</div><div class="count" id="sigCount">اضغط حلل الآن</div><div style="font-size:13px;color:#ddd;margin-top:6px">السعر: <b id="price">--</b> • RSI <span id="rsiTxt">--</span></div></div>
 <div class="strength"><span>قوة الإشارة</span><b id="strengthTxt">--</b></div><div class="bar"><i id="strengthBar"></i></div>
 <button class="open-btn" id="openBtn" onclick="openPocket()">افتح على PocketOption</button>
 <button class="refresh" id="refreshBtn" onclick="analyzeNow()">⚡ حلل الآن</button>
@@ -178,6 +178,17 @@ async function loadUsers(){
   }catch(e){}
 }
 function loadPairs(){ renderCats(); renderExp(); renderPairs(); updateScore(); }
+function getUTCClock(){
+  let n = new Date();
+  let h = String(n.getUTCHours()).padStart(2, "0");
+  let m = String(n.getUTCMinutes()).padStart(2, "0");
+  let s = String(n.getUTCSeconds()).padStart(2, "0");
+  return h + ":" + m + ":" + s + " UTC";
+}
+setInterval(function(){
+  let el = document.getElementById("sigTime");
+  if(el) el.innerText = getUTCClock();
+}, 1000);
 async function doLogin(){
   let code = document.getElementById("codeInput").value.trim();
   let err = document.getElementById("loginErr");
@@ -226,56 +237,4 @@ async function analyzeNow(){
   btn.innerText = "⏳ جاري التحليل...";
   document.getElementById("sigCount").innerText = "⏳ جاري التحليل...";
   try{
-    let r = await fetch(API + "/api/analyze?pair=" + encodeURIComponent(curPair) + "&duration=" + encodeURIComponent(curDur));
-    let d = await r.json();
-    let isUp = (d.signal || "").toUpperCase() === "UP";
-    let box = document.getElementById("sigBox");
-    box.classList.toggle("up", isUp);
-    let big = document.getElementById("sigBig");
-    big.innerText = isUp ? "BUY" : "SELL";
-    big.className = "signal-big " + (isUp ? "up" : "down");
-    let conf = d.confidence || 75;
-    document.getElementById("sigCount").innerText = "⏱ " + curDur + " • " + conf + "%";
-    document.getElementById("strengthTxt").innerText = conf + "%";
-    document.getElementById("strengthBar").style.width = conf + "%";
-    document.getElementById("price").innerText = d.price || "--";
-    document.getElementById("rsiTxt").innerText = d.rsi || "--";
-    document.getElementById("sigTime").innerText = d.time || new Date().toLocaleTimeString();
-    let grid = document.getElementById("indGrid");
-    let inds = d.indicators || [];
-    let ghtml = "";
-    inds.forEach(function(x){
-      ghtml += '<div class="mini ' + (x.signal === "UP" ? "up" : "down") + '"><span>' + x.name + '</span><div>' + x.value + ' • ' + x.signal + '</div></div>';
-    });
-    grid.innerHTML = ghtml;
-    if(timer) clearInterval(timer);
-    let left = curSec;
-    timer = setInterval(function(){
-      left--;
-      if(left <= 0){
-        clearInterval(timer);
-        document.getElementById("sigCount").innerText = "انتهت الصفقة - حلل من جديد";
-      } else {
-        let mm = Math.floor(left / 60);
-        let ss = String(left % 60).padStart(2, "0");
-        document.getElementById("sigCount").innerText = "⏱ " + mm + ":" + ss + " • " + conf + "%";
-      }
-    }, 1000);
-  }catch(e){
-    document.getElementById("sigCount").innerText = "📶 لا يوجد اتصال - عاود التحليل";
-  }
-  btn.innerText = "⚡ حلل الآن";
-  loading = false;
-}
-window.onload = function(){
-  let saved = localStorage.getItem("HK2_CODE");
-  if(saved){
-    document.getElementById("codeInput").value = saved;
-    doLogin();
-  } else {
-    loadPairs();
-  }
-};
-</script>
-</body>
-</html>
+    let r = await fetch(API + "/api/analyze
