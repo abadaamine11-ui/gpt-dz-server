@@ -20,7 +20,7 @@
 <div id="admin"><b style="color:#ffb300">👑 لوحة المدير</b><input id="newCode" placeholder="كود جديد"><label style="font-size:12px;color:#aaa">تاريخ + وقت الانتهاء</label><input id="newExp" type="datetime-local" value="2027-12-27T12:30"><button onclick="addUser()" style="background:#ffb300;width:100%;padding:10px;border-radius:10px;font-weight:900;border:0">+ إضافة مستخدم</button><div id="usersList" style="margin-top:10px;font-size:12px"></div><button onclick="logout()" style="background:#ff2d2d;color:#fff;width:100%;padding:10px;border-radius:10px;margin-top:10px;border:0">خروج</button></div>
 <div style="height:80px"></div>
 <script>
-const API="https://gpt-dz-server.onrender.com";
+const API="https://gpt-dz-server-1.onrender.com";
 const CATS={
 "الكل":[],
 "عملات OTC":["EUR/USD OTC","EUR/RUB OTC","NGN/USD OTC","SAR/CNY OTC","UAH/USD OTC","USD/ARS OTC","USD/CHF OTC","USD/COP OTC","USD/THB OTC","CHF/NOK OTC","EUR/HUF OTC","USD/BDT OTC","USD/CLP OTC","KES/USD OTC","YER/USD OTC","USD/CNH OTC","ZAR/USD OTC","CAD/JPY OTC","AED/CNY OTC","USD/EGP OTC","USD/DZD OTC","USD/MXN OTC","AUD/CAD OTC","BHD/CNY OTC","CHF/JPY OTC","EUR/TRY OTC","OMR/CNY OTC","TND/USD OTC","USD/SGD OTC","USD/RUB OTC","CAD/CHF OTC","USD/JPY OTC","USD/BRL OTC","EUR/JPY OTC","LBP/USD OTC","USD/IDR OTC","USD/MYR OTC","USD/PKR OTC","AUD/CHF OTC","AUD/JPY OTC","MAD/USD OTC","USD/INR OTC","EUR/CHF OTC","USD/CAD OTC","QAR/CNY OTC","USD/VND OTC"],
