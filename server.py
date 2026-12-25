@@ -1,3 +1,4 @@
+from ai_engine import PAIRS, ai_analyze
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import random, time
